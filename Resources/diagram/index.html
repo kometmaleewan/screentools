@@ -1,0 +1,39 @@
+<!doctype html>
+<html class="bd-on" lang="th"><head><meta charset="utf-8"><title>ไดอะแกรม</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self' 'unsafe-inline';style-src 'self' 'unsafe-inline';font-src 'self' data:;img-src 'self' data: blob:;connect-src 'self'">
+<link rel="stylesheet" href="board.css">
+<style>
+:root{color-scheme:light dark;--body:-apple-system,system-ui,sans-serif;--ink:light-dark(#16202c,#eef3f9);--muted:light-dark(#4d5a69,#a9b6c5);--card:light-dark(#ffffffa0,#ffffff16);--line:light-dark(#00000022,#ffffff2e);--paper:light-dark(#fff,#0b1622);--hot-ink:light-dark(#b02e1b,#ff9d8c);--main:light-dark(#1966c2,#94ccff)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:14px/1.5 var(--body);background:transparent;-webkit-user-select:none;cursor:default}
+input{-webkit-user-select:text}
+html.bd-on .wrap{height:100vh;padding:34px 12px 12px}
+#view-board:not([hidden]){padding-top:0}
+.bd-form .main{background:var(--main);border-color:transparent}
+select{-webkit-appearance:none;appearance:none;padding-right:30px!important;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(-45deg,transparent 50%,var(--muted) 50%)!important;background-size:6px 6px!important;background-position:calc(100% - 19px) 55%,calc(100% - 13px) 55%!important;background-repeat:no-repeat!important}
+#bd-stage{background:light-dark(#fdfbf6,#171612);border-radius:12px}
+#bd-wait{background:light-dark(#fdfbf6,#171612)}
+.btn{font:500 14px var(--body);border:1px solid var(--line);border-radius:99px;padding:7px 16px;background:var(--main);color:var(--paper)}
+</style></head><body>
+<div class="wrap"><div id="view-board">
+  <div class="bd-bar">
+    <select id="bd-pick" aria-label="เลือกไดอะแกรม" hidden></select>
+    <button type="button" id="bd-new">สร้างใหม่</button>
+    <button type="button" id="bd-ren" hidden>เปลี่ยนชื่อ</button>
+    <button type="button" id="bd-del" hidden>ลบ</button>
+    <button type="button" id="bd-img" hidden>บันทึกเป็นรูป</button>
+    <span id="bd-status" role="status"></span>
+  </div>
+  <form class="bd-form" id="bd-form" hidden>
+    <span id="bd-ask"></span>
+    <input id="bd-name" maxlength="80" placeholder="ชื่อไดอะแกรม" aria-label="ชื่อไดอะแกรม">
+    <select id="bd-kind" aria-label="แบบ"><option value="blank">กระดานว่าง</option><option value="year">ไทม์ไลน์ทั้งปี</option></select>
+    <input id="bd-year" type="number" min="1900" max="2200" value="2028" aria-label="ปี ค.ศ." hidden>
+    <button class="main" id="bd-ok" type="submit">สร้าง</button><button type="button" id="bd-no">ยกเลิก</button>
+  </form>
+  <div id="bd-stage"><div id="bd-canvas"></div><div id="bd-wait" hidden></div></div>
+</div></div>
+<script src="bridge.js"></script>
+<script src="lib/react.js"></script><script src="lib/react-dom.js"></script><script src="lib/ex.js"></script>
+<script src="board.js"></script>
+</body></html>
